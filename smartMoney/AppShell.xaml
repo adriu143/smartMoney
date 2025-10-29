@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="smartMoney.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:smartMoney.Pages"
+    xmlns:local="clr-namespace:smartMoney"
+    Shell.FlyoutBehavior="Disabled"
+    Title="smartMoney">
+
+    <Shell.FlyoutHeader>
+        <StackLayout Padding="20" BackgroundColor="#1976D2" HorizontalOptions="Center">
+            <Image Source="logomaybe.png" HeightRequest="100" />
+            <Label Text="SmartMoney" FontAttributes="Bold" FontSize="24" TextColor="White" />
+        </StackLayout>
+    </Shell.FlyoutHeader>
+
+    <FlyoutItem Title="Inicio" Icon="iconhome.png">
+        <ShellContent Title="Dashboard" ContentTemplate="{DataTemplate pages:DashboardPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Transacciones" Icon="iconlist.png">
+        <ShellContent ContentTemplate="{DataTemplate pages:TransactionsPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Presupuesto" Icon="iconbudget.png">
+        <ShellContent ContentTemplate="{DataTemplate pages:PresupuestoPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Perfil" Icon="icon_user.png">
+        <ShellContent ContentTemplate="{DataTemplate pages:ProfilePage}" />
+    </FlyoutItem>
+    <MenuItem Text="Cerrar sesión" Command="{Binding LogoutCommand}" />
+
+
+</Shell>

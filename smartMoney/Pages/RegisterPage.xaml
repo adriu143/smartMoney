@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="smartMoney.Pages.RegisterPage"
+             Title="RegisterPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+            <Image Source="logomaybe.png" HeightRequest="170" HorizontalOptions="Center" />
+            <Label Text="Crea tu cuenta" FontSize="26" FontAttributes="Bold" TextColor="#1976D2" HorizontalOptions="Center"/>
+
+            <Entry x:Name="NombreEntry" Placeholder="Nombre completo" BackgroundColor="White" />
+            <Entry x:Name="EmailEntry" Placeholder="Correo electrónico" Keyboard="Email" BackgroundColor="White" />
+            <Entry x:Name="PasswordEntry" Placeholder="Contraseña" IsPassword="True" BackgroundColor="White" />
+
+            <Button Text="Crear cuenta" Clicked="OnRegisterClicked"
+                 BackgroundColor="#1976D2"
+                 TextColor="White"
+                 CornerRadius="12"
+                 FontAttributes="Bold"/>
+
+            <Button Text="Volver al inicio" Clicked="OnBackClicked"
+                 BackgroundColor="#42A5F5"
+                 TextColor="White"
+                 CornerRadius="12"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

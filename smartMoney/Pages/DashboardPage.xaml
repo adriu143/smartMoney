@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:microcharts="clr-namespace:Microcharts;assembly=Microcharts.Maui"
+             x:Class="smartMoney.Pages.DashboardPage"
+             Title="DashboardPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <!-- Encabezado -->
+            <Grid ColumnDefinitions="*,Auto">
+                <Image Source="logomaybe.png" HeightRequest="100" />
+                <ImageButton Source="icon_user.png"
+                 HeightRequest="40"
+                 WidthRequest="40"
+                 CornerRadius="20"
+                 BackgroundColor="White"
+                 BorderColor="#42A5F5"
+                 BorderWidth="2"
+                 HorizontalOptions="End"
+                 Clicked="OnProfileClicked" />
+            </Grid>
+
+            <Label Text="Saldo disponible" FontAttributes="Bold" FontSize="20" TextColor="#263238" />
+            <Label x:Name="SaldoLabel" Text="$0.00" FontSize="30" TextColor="#388E3C" />
+
+            <Label Text="Progreso del presupuesto" TextColor="#263238" />
+            <ProgressBar x:Name="BudgetProgress" Progress="0" HeightRequest="10" BackgroundColor="#E0E0E0" />
+            <Label x:Name="BudgetLabel" Text="Presupuesto: $0.00" TextColor="#263238" />
+
+            <!-- Chart Gastos por Categoría -->
+            <Frame CornerRadius="16" Padding="10" HasShadow="True" BackgroundColor="White" Margin="0,10,0,0">
+                <VerticalStackLayout>
+                    <Label Text="Gastos por categoría" FontAttributes="Bold" FontSize="18" TextColor="#1976D2" />
+                    <microcharts:ChartView x:Name="PieChartView" HeightRequest="200" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Chart Movimientos -->
+            <Frame CornerRadius="16" Padding="10" HasShadow="True" BackgroundColor="White" Margin="0,10,0,0">
+                <VerticalStackLayout>
+                    <Label Text="Últimos ingresos y gastos" FontAttributes="Bold" FontSize="18" TextColor="#1976D2" />
+                    <microcharts:ChartView x:Name="BarChartView" HeightRequest="200" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Botones -->
+            <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                <Button Text="Agregar" 
+            Clicked="OnAddClicked"
+            BackgroundColor="#1976D2"
+            TextColor="White"
+            CornerRadius="12" 
+            WidthRequest="150" />
+                <Button Text="Ver transacciones"
+            Clicked="OnViewTx"
+            BackgroundColor="#42A5F5"
+            TextColor="White"
+            CornerRadius="12"
+            WidthRequest="150" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

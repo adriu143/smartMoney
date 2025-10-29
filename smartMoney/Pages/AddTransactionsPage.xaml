@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="smartMoney.Pages.AddTransactionsPage"
+             Title="AddTransactionsPage">
+    <VerticalStackLayout Padding="25" Spacing="10">
+        <Entry x:Name="txtCategoria" Placeholder="Categoría (Ej: Alimentación, Transporte)" />
+        <Entry x:Name="txtMonto" Placeholder="Monto" Keyboard="Numeric" />
+        <Editor x:Name="txtNota" Placeholder="Descripción o nota" HeightRequest="100"/>
+        <HorizontalStackLayout>
+            <Label Text="¿Es gasto?" VerticalOptions="Center"/>
+            <Switch x:Name="swGasto" IsToggled="True"/>
+        </HorizontalStackLayout>
+
+        <Button Text="Guardar" BackgroundColor="#42A5F5" TextColor="White" Clicked="BtnGuardar_Clicked"/>
+    </VerticalStackLayout>
+</ContentPage>
